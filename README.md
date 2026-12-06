@@ -17,5 +17,5 @@ Este proyecto muestra cómo crear un archivo README bien organizado, incluyendo:
 Clona este repositorio:
 
 ```bash
-git clone https://github.com/usuario/proyecto-ejemplo.git
+git clone https://github.com/wabss/proyecto_final_POO.git
 ```
