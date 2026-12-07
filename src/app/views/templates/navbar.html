@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{%block content %}
+
+    <nav>
+        <header>
+            <h1>Nombresito</h1>
+        </header>   
+        <div id="botones">
+            <button class="boton"><a href="{{ url_for('index') }}">Inicio</a></button>
+            <button class="boton"><a href="{{ url_for('musica') }}">Musica</a></button>
+            <button class="boton"><a href="https://www.linkedin.com/">Sorpresa</a></button>
+            <button class="boton"><a href="{{ url_for('usuario') }}">Usuario</a></button>
+        </div>
+    </nav>
+
+{% endblock %}

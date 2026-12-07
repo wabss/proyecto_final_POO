@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% include 'navbar.html' %}
+
+{%block content %}
+    <main id="container">
+        {% if session.user_id %}
+            <span>Bienvenido, {{ session.user_name }}!</span>
+            <a href="{{ url_for('user.logout') }}">Cerrar Sesión</a>
+        {% else %}
+            <span>Hola! Identificate a través de uno de estos medios </span>
+            <button class="boton">
+                <a href="{{ url_for('user.login') }}">Iniciar Sesión</a>
+            </button>
+            <button class="boton">
+                <a href="{{ url_for('user.registro') }}">Registrarse</a>
+            </button>
+        {% endif %}
+    </main>
+{% endblock %}

@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% include 'navbar.html' %}
+
+{%block content %}
+    <main>
+        {%if canciones%}
+        {%for id, datos in canciones.items() %}
+        <div class="cancion">
+            <section class="info_cancion">
+                <section>
+                    <h1>{{datos["titulo"]}}</h1>
+                    <h5>{{datos["autor"]}}</h5>
+                </section>
+                <button class="boton" onclick="mostrar_reproductor('{{id}}')">Play</button>
+                <audio id="{{id}}">
+                    <source src="{{ url_for('static', filename='music/' + datos['archivo']) }}" type="audio/mpeg">
+                </audio>
+            </section>
+            <section id="reproductor-{{id}}" class="invisible reproductor">
+                <section id="botones_reproductor">
+                    <button onclick="reproducir('{{id}}')" class="boton">Reproducir</button>
+                    <button onclick="pausar('{{id}}')" class="boton">Pausar</button>
+                    <button onclick="detener('{{id}}')" class="boton">Detener</button>
+                </section>
+                <section id="progreso">
+                    <input
+                        class="barra-progreso"
+                        type="range"
+                        id="progreso-{{id}}"
+                        value="0"
+                        min="0"
+                        max="100"
+                    >
+                </section>
+            </section>
+        </div>
+        {% endfor %}
+        {% else %}
+        <h1 style="color: var(--gris-oscuro); padding: 10px; text-align: center;">No hay canciones</h1>
+        {% endif %}
+    </main>
+
+    <script>
+    function mostrar_reproductor(id){
+        const reproductor = document.getElementById(`reproductor-${id}`)
+        
+        reproductor.classList.toggle('visible');
+        reproductor.classList.toggle('invisible')
+        actualizar_progreso(id)
+        configurar_progreso(id)
+        reproducir(id)
+    }
+
+    function reproducir(id) {
+        document.getElementById(id).play();
+    }
+
+    function pausar(id) {
+        document.getElementById(id).pause();
+    }
+
+    function detener(id) {
+        audio = document.getElementById(id)
+        audio.pause();
+        audio.currentTime = 0;
+    }
+
+    function actualizar_progreso(id) {
+        const audio = document.getElementById(id);
+        const progreso = document.getElementById(`progreso-${id}`);
+        console.log("ajas")
+
+        audio.addEventListener('timeupdate', () => {
+            if (audio.duration) {
+                progreso.value = (audio.currentTime / audio.duration) * 100;
+            }
+        });
+    }
+
+    function configurar_progreso(id) {
+        const audio = document.getElementById(id);
+        const progreso = document.getElementById(`progreso-${id}`);
+
+        progreso.addEventListener('input', () => {
+            if (audio.duration) {
+                audio.currentTime = (progreso.value / 100) * audio.duration;
+            }
+        });
+    }
+
+    </script>
+{% endblock %}
