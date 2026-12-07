@@ -1,5 +1,5 @@
-import { ModoNormal } from "./modo_normal.js";
-import { ModoAleatorio } from "./modo_aleatorio.js";
+import ModoNormal from "./modo_normal.js";
+import ModoAleatorio from "./modo_aleatorio.js";
 
 class FabricaModos {
     /**

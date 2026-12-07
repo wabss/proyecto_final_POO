@@ -1,11 +1,11 @@
+"""Modulo de inicio de la aplicación"""
+
 import os
 from flask import Flask, render_template, session
 
 from src.app.controllers.inicio_controller import inicio_bp
 from src.app.controllers.playlist_controller import playlist_bp
-from src.app.controllers.reproductor_controller import reproductor_bp
-#from src.app.controllers.user_controller import user_bp
-#from src.app.controllers.product_controller import product_bp
+from src.app.controllers.usuarios_controller import usuarios_bp
 
 # Configurar las rutas de templates y static
 template_dir = os.path.join(
@@ -19,9 +19,7 @@ app.secret_key = 'tu_clave_secreta_aqui_cambiar_en_produccion'
 # Registrar blueprints de los controladores
 app.register_blueprint(inicio_bp)
 app.register_blueprint(playlist_bp)
-app.register_blueprint(reproductor_bp)
-#app.register_blueprint(user_bp)
-#app.register_blueprint(product_bp)
+app.register_blueprint(usuarios_bp)
 
 @app.route("/")
 def index():

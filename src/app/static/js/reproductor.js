@@ -1,11 +1,14 @@
-import { Cancion } from "./cancion.js";
-import { FabricaModos } from "./fabrica_modos.js";
-import { ModoReproduccion } from "./modos_reproduccion.js";
-import { Playlist } from "./playlist.js";
+import Cancion from "models/cancion.py";
+import Playlist from "models/playlist.py";
+import FabricaModos from "./fabrica_modos.js";
+import ModoReproduccion from "./modo_reproduccion.js";
 
 const CLAVE_PLAYLISTS = "playlists";
 
 export class Reproductor {
+    /**
+     * Clase del reproductor de la aplicación.
+     */
     static _instancia = null;
 
     #canciones;
@@ -40,6 +43,7 @@ export class Reproductor {
             }
             this.#playlists.set(playlist.id, playlist);
         }
+        Reproductor._instancia = this;
     }
 
     canciones() {
@@ -64,7 +68,7 @@ export class Reproductor {
         }
         this._modo = valor;
     }
-
+    
     crearPlaylist(nombre) {
         const idsExistentes = Array.from(this.#playlists.keys());
         let nuevoId;
@@ -78,7 +82,7 @@ export class Reproductor {
         this._guardar();
         return playlist;
     }
-
+    
     agregarAPlaylist(idPlaylist, idCancion) {
         if (!this.#playlists.has(idPlaylist) || !this.#canciones.has(idCancion)) {
             throw new Error("Esa playlist o esa canción no existe.");
@@ -86,7 +90,7 @@ export class Reproductor {
         this.#playlists.get(idPlaylist).agregar(this.#canciones.get(idCancion));
         this._guardar();
     }
-
+    
     reproducir(idCancion, idPlaylist = null) {
         let cola;
         if (idPlaylist === null) {
@@ -106,7 +110,7 @@ export class Reproductor {
         this._cola = cola;
         this._indice = ids.indexOf(idCancion);
     }
-
+    
     siguiente() {
         if (this._cola.length === 0) {
             throw new Error("Primero elige una canción para escuchar.");
@@ -117,7 +121,11 @@ export class Reproductor {
         const nuevaPosicion = modo.siguienteIndice(posicionActual, total);
         this._indice = nuevaPosicion;
     }
-
+    
+    cambiarModo(nombre) {
+        this.modo = FabricaModos.crear(nombre.toLowerCase());
+    }
+    
     _guardar() {
         const datos = [];
         for (const playlist of this.#playlists.values()) {

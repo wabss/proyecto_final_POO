@@ -19,6 +19,11 @@ class Cancion:
         return self._titulo
 
     @property
+    def artista(self) -> str:
+        """Devuelve el artista de la canción"""
+        return self._artista
+
+    @property
     def archivo(self) -> str:
         """Devuelve el archivo de la canción."""
         return self._archivo

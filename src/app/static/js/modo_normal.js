@@ -1,17 +1,17 @@
-/**
- * Clase del modo de reproducción normal.
- */
 
-import ModoReproduccion from "./modoReproduccion.js";
+import ModoReproduccion from "./modo_reproduccion.js";
 
 class ModoNormal extends ModoReproduccion {
-
+    /**
+     * Clase del modo de reproducción normal.
+     */
+    
     constructor() {
         super("Normal");
     }
 
-    siguiente_indice(indice_actual, total) {
-        return (indice_actual + 1) % total;
+    siguiente_indice(indiceActual, total) {
+        return (indiceActual + 1) % total;
     }
 }
 

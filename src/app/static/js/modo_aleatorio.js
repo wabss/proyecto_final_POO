@@ -1,25 +1,25 @@
-/**
- * Clase del modo de reproducción aleatorio.
- */
 
-import ModoReproduccion from "./modoReproduccion.js";
+import ModoReproduccion from "./modo_reproduccion.js";
 
 class ModoAleatorio extends ModoReproduccion {
-
+    /**
+     * Clase del modo de reproducción aleatorio.
+     */
+    
     constructor() {
         super("Aleatorio");
     }
 
-    siguiente_indice(indice_actual, total) {
+    siguiente_indice(indiceActual, total) {
 
         if (total <= 1) {
-            return indice_actual;
+            return indiceActual;
         }
 
         const indices = Array.from(
             { length: total },
             (_, i) => i
-        ).filter(i => i !== indice_actual);
+        ).filter(i => i !== indiceActual);
 
         const posicion = Math.floor(Math.random() * indices.length);
 

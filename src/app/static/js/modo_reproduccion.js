@@ -1,8 +1,7 @@
-/**
- * Clase abstracta para los modos de reproducción.
- */
-
 class ModoReproduccion {
+    /**
+     * Clase abstracta para los modos de reproducción.
+     */
 
     constructor(nombre) {
         if (new.target === ModoReproduccion) {
