@@ -1,0 +1,108 @@
+.cancion {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    border: var(--border-width) solid var(--gris-oscuro);
+    border-top: none;
+    color: var(--gris-oscuro);
+    flex-wrap: wrap;
+}
+
+.info_cancion {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+    padding: 20px;
+}
+
+.info_cancion h1 {
+    font-size: 30px;
+    font-weight: 900;
+}
+
+.info_cancion button {
+    border: var(--border-width) solid var(--gris-oscuro);
+    padding: 10px 80px;  
+    color: var(--gris-oscuro);
+    width: fit-content;
+}
+
+.reproductor {
+    width: 100%;
+    padding: 20px;
+    border-top: var(--border-width) solid var(--gris-oscuro);
+}
+
+.visible {
+    display: flex;
+}
+
+.invisible {
+    display: none;
+}
+
+#botones_reproductor {
+    display: flex;
+    flex-direction: row;
+    width: 500px;
+    justify-content: space-around;
+}
+
+#botones_reproductor button {
+    padding: 20px;
+    margin: 0px 5px;
+    border: var(--border-width) solid var(--gris-oscuro);
+    color: var(--gris-oscuro);
+}
+
+#progreso {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    width: 100%;
+} 
+
+.barra-progreso {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 20px;
+    border: var(--border-width) solid var(--gris-oscuro);
+}
+
+.barra-progreso::-moz-range-thumb {
+  width: 25px; 
+  height: 25px; 
+  background: #fff; 
+  cursor: pointer; 
+  border: 3px solid var(--gris-oscuro);
+  border-radius: none;
+}
+
+.barra-volumen {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100px;
+    height: 15px;
+    border: 5px solid var(--gris-oscuro);
+    background: var(--azul-oscuro);
+    margin-right: 8px;
+}
+
+.barra-volumen::-moz-range-thumb {
+  width: 15px; 
+  height: 15px; 
+  background: #fff; 
+  cursor: pointer; 
+  border: 2px solid var(--gris-oscuro);
+  border-radius: none;
+}
+
+#progreso section{
+    display: flex;
+    flex-direction: row;
+    width: max-content;
+    justify-content: space-between;   
+    align-items: center;
+}

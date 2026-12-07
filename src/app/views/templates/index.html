@@ -2,6 +2,8 @@
 
 {% block title %}Inicio{% endblock %}
 
+{% include 'navbar.html' %}
+
 {% block content %}
     <div style="text-align: right; margin-bottom: 20px;">
         {% if session.user_id %}
@@ -21,10 +23,12 @@
         <li><a href="{{ url_for('user.formulario') }}">Registrar nuevo usuario</a></li>
         <li><a href="{{ url_for('user.index') }}">Ver lista de usuarios</a></li>
     </ul>
-    
+
     <h2>Gestión de Productos</h2>
     <ul>
         <li><a href="{{ url_for('product.formulario') }}">Registrar nuevo producto</a></li>
         <li><a href="{{ url_for('product.index') }}">Ver lista de productos</a></li>
     </ul>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 {% endblock %}
