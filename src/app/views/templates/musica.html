@@ -12,7 +12,7 @@
                     <h1>{{datos["titulo"]}}</h1>
                     <h5>{{datos["autor"]}}</h5>
                 </section>
-                <button class="boton" onclick="mostrar_reproductor('{{id}}')">Play</button>
+                <button class="boton" onclick="mostrar_reproductor('{{id}}')">Ver</button>
                 <audio id="{{id}}">
                     <source src="{{ url_for('static', filename='music/' + datos['archivo']) }}" type="audio/mpeg">
                 </audio>
@@ -32,6 +32,17 @@
                         min="0"
                         max="100"
                     >
+                    <section>
+                        <input
+                        class="barra-volumen"
+                        type="range"
+                        id="volumen-{{id}}"
+                        value="100"
+                        min="0"
+                        max="100"
+                        >
+                        <p id="nivel-{{id}}">Volumen: 100%</p>
+                    </section>
                 </section>
             </section>
         </div>
@@ -46,14 +57,14 @@
         const reproductor = document.getElementById(`reproductor-${id}`)
         
         reproductor.classList.toggle('visible');
-        reproductor.classList.toggle('invisible')
-        actualizar_progreso(id)
-        configurar_progreso(id)
-        reproducir(id)
+        reproductor.classList.toggle('invisible');
     }
 
     function reproducir(id) {
         document.getElementById(id).play();
+        actualizar_progreso(id);
+        configurar_progreso(id);
+        actualizar_volumen(id);
     }
 
     function pausar(id) {
@@ -61,7 +72,7 @@
     }
 
     function detener(id) {
-        audio = document.getElementById(id)
+        audio = document.getElementById(id);
         audio.pause();
         audio.currentTime = 0;
     }
@@ -69,7 +80,6 @@
     function actualizar_progreso(id) {
         const audio = document.getElementById(id);
         const progreso = document.getElementById(`progreso-${id}`);
-        console.log("ajas")
 
         audio.addEventListener('timeupdate', () => {
             if (audio.duration) {
@@ -86,6 +96,17 @@
             if (audio.duration) {
                 audio.currentTime = (progreso.value / 100) * audio.duration;
             }
+        });
+    }
+
+    function actualizar_volumen(id) {
+        const audio = document.getElementById(id);
+        const nivel = document.getElementById(`volumen-${id}`);
+        const valor = document.getElementById(`nivel-${id}`);
+
+        nivel.addEventListener('input', () => {
+            audio.volume = (nivel.value / 100);
+            valor.innerHTML = `Volumen ${(audio.volume * 100).toFixed(0)}%`;
         });
     }
 

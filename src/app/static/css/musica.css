@@ -59,9 +59,9 @@
 #progreso {
     display: flex;
     align-items: center;
-    justify-content: center;
+    flex-wrap: wrap;
     width: 100%;
-}
+} 
 
 .barra-progreso {
     -webkit-appearance: none;
@@ -80,6 +80,29 @@
   border-radius: none;
 }
 
-.barra-progreso::-moz-media-controls-panel {
-    background-color: #2D2D44;
+.barra-volumen {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100px;
+    height: 15px;
+    border: 5px solid var(--gris-oscuro);
+    background: var(--azul-oscuro);
+    margin-right: 8px;
+}
+
+.barra-volumen::-moz-range-thumb {
+  width: 15px; 
+  height: 15px; 
+  background: #fff; 
+  cursor: pointer; 
+  border: 2px solid var(--gris-oscuro);
+  border-radius: none;
+}
+
+#progreso section{
+    display: flex;
+    flex-direction: row;
+    width: max-content;
+    justify-content: space-between;   
+    align-items: center;
 }
