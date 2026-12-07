@@ -3,25 +3,70 @@
 {% block title %}Login{% endblock %}
 
 {% block content %}
-    <h1>Iniciar Sesión</h1>
+    <div>
+        <main id="login-container">
+            <h1>Iniciar Sesión</h1>
+        
+            {% if error %}
+                <p style="color: red;">{{ error }}</p>
+            {% endif %}
+            
+            <form action="{{ url_for('user.login_post') }}" method="post">
+                <label>Email:</label>
+                <input type="email" name="email" required>
+                <br><br>
     
-    {% if error %}
-        <p style="color: red;">{{ error }}</p>
-    {% endif %}
+                <label>Contraseña:</label>
+                <input type="password" name="password" required>
+                <br><br>
     
-    <form action="{{ url_for('user.login_post') }}" method="post">
-        <label>Email:</label>
-        <input type="email" name="email" required>
-        <br><br>
+                <button type="submit" class="boton">Iniciar Sesión</button>
+            </form>
+            
+            <br>
+            <p>¿No tienes cuenta? <a href="{{ url_for('user.registro') }}">Regístrate aquí</a></p>
+            <button class="boton"><a href="{{ url_for('index') }}">Volver al inicio</a></button>
+        </main>
+    </div>
 
-        <label>Contraseña:</label>
-        <input type="password" name="password" required>
-        <br><br>
-
-        <button type="submit">Iniciar Sesión</button>
-    </form>
-    
-    <br>
-    <p>¿No tienes cuenta? <a href="{{ url_for('user.registro') }}">Regístrate aquí</a></p>
-    <a href="{{ url_for('index') }}">Volver al inicio</a>
+    <style>
+        div {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            height: 100vh;
+            width: 100%;
+            color: var(--gris-oscuro);
+        }
+        h1 {
+            color: var(--azul-oscuro);
+            font-weight: 900;
+        }
+        form {
+            display: flex;
+            flex-wrap: wrap;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+        form input{
+            border: 4px solid var(--gris-oscuro);
+        }
+        #login-container {
+            display: flex;
+            height: max-content;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            max-width: 400px;
+            padding: 20px;
+            border: var(--border-width) solid var(--gris-oscuro);
+            gap: 8px;
+        }
+        a {
+            color: var(--azul-oscuro);
+        }
+    </style>
 {% endblock %}

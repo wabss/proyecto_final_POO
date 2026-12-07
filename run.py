@@ -21,6 +21,27 @@ def index():
     nombre = session.get('user_name', 'Invitado')
     return render_template("index.html", nombre=nombre)
 
+@app.route("/musica")
+def musica():
+    nombre = session.get('user_name', 'Invitado')
+    canciones = {
+        "1": {
+            "titulo": "California",
+            "autor": "Los Vangues",
+            "archivo": "Los Vaguens - California.mp3"
+        },
+        "2": {
+            "titulo": "Nose",
+            "autor": "tampoco se jsjsjsjs",
+            "archivo": "mortadelo.mp3"
+        },
+    } #Falta conectarlo a la base de datos de la musica
+    return render_template("musica.html", nombre=nombre, canciones=canciones)
+
+@app.route("/usuario")
+def usuario():
+    nombre = session.get('user_name', 'Invitado')
+    return render_template("usuario.html", nombre=nombre)
 
 if __name__ == "__main__":
     app.run(debug=True)
