@@ -1,11 +1,8 @@
-from flask import (
-    Blueprint, request, render_template, redirect, url_for, session, flash
-)
+from flask import (Blueprint, request, render_template, redirect, url_for, session, flash)
 from src.app.models.user import User
 import uuid
 
 user_bp = Blueprint('user', __name__)
-
 
 @user_bp.route("/users")
 def index():
