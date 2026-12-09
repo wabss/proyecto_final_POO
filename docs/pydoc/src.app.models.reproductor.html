@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module src.app.models.reproductor</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="src.html" class="white">src</a>.<a href="src.app.html" class="white">app</a>.<a href="src.app.models.html" class="white">models</a>.reproductor</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="../../src/app/models/reproductor.py">./src/app/models/reproductor.py</a></td></tr></table>
+    <p><span class="code">El&nbsp;reproductor&nbsp;de&nbsp;música&nbsp;(patrón&nbsp;Singleton&nbsp;y&nbsp;contexto&nbsp;del&nbsp;Strategy).</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="json.html">json</a><br>
+</td><td class="multicolumn"><a href="os.html">os</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="builtins.html#object">builtins.object</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="src.app.models.reproductor.html#Reproductor">Reproductor</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Reproductor">class <strong>Reproductor</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#Reproductor">Reproductor</a>(carpeta='./src/app/models/../data')<br>
+&nbsp;<br>
+El&nbsp;reproductor&nbsp;de&nbsp;la&nbsp;app.&nbsp;Tiene&nbsp;las&nbsp;canciones&nbsp;y&nbsp;las&nbsp;playlists.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="Reproductor-__init__"><strong>__init__</strong></a>(self, carpeta='./src/app/models/../data')</dt><dd><span class="code">Lee&nbsp;canciones.json&nbsp;y&nbsp;playlists.json.</span></dd></dl>
+
+<dl><dt><a name="Reproductor-agregar_a_playlist"><strong>agregar_a_playlist</strong></a>(self, id_playlist, id_cancion)</dt><dd><span class="code">Agrega&nbsp;una&nbsp;canción&nbsp;a&nbsp;una&nbsp;playlist&nbsp;y&nbsp;guarda.</span></dd></dl>
+
+<dl><dt><a name="Reproductor-canciones"><strong>canciones</strong></a>(self)</dt><dd><span class="code">Devuelve&nbsp;una&nbsp;lista&nbsp;con&nbsp;todas&nbsp;las&nbsp;canciones.</span></dd></dl>
+
+<dl><dt><a name="Reproductor-crear_playlist"><strong>crear_playlist</strong></a>(self, nombre)</dt><dd><span class="code">Crea&nbsp;una&nbsp;playlist&nbsp;nueva,&nbsp;la&nbsp;guarda&nbsp;en&nbsp;el&nbsp;JSON&nbsp;y&nbsp;la&nbsp;devuelve.</span></dd></dl>
+
+<dl><dt><a name="Reproductor-playlists"><strong>playlists</strong></a>(self)</dt><dd><span class="code">Devuelve&nbsp;una&nbsp;lista&nbsp;con&nbsp;todas&nbsp;las&nbsp;playlists.</span></dd></dl>
+
+<dl><dt><a name="Reproductor-reproducir"><strong>reproducir</strong></a>(self, id_cancion, id_playlist=None)</dt><dd><span class="code">Hace&nbsp;sonar&nbsp;una&nbsp;canción.&nbsp;La&nbsp;cola&nbsp;es&nbsp;la&nbsp;playlist&nbsp;(si&nbsp;se&nbsp;da)&nbsp;o&nbsp;todas&nbsp;las&nbsp;canciones.</span></dd></dl>
+
+<dl><dt><a name="Reproductor-siguiente"><strong>siguiente</strong></a>(self)</dt><dd><span class="code">Pasa&nbsp;a&nbsp;la&nbsp;canción&nbsp;que&nbsp;diga&nbsp;el&nbsp;modo&nbsp;actual.</span></dd></dl>
+
+<hr>
+Class methods defined here:<br>
+<dl><dt><a name="Reproductor-obtener"><strong>obtener</strong></a>()</dt><dd><span class="code">Devuelve&nbsp;siempre&nbsp;el&nbsp;mismo&nbsp;reproductor&nbsp;(Singleton).</span></dd></dl>
+
+<hr>
+Readonly properties defined here:<br>
+<dl><dt><strong>actual</strong></dt>
+<dd><span class="code">La&nbsp;canción&nbsp;que&nbsp;está&nbsp;sonando,&nbsp;o&nbsp;None&nbsp;si&nbsp;todavía&nbsp;no&nbsp;suena&nbsp;nada.</span></dd>
+</dl>
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<dl><dt><strong>modo</strong></dt>
+<dd><span class="code">Devuelve&nbsp;el&nbsp;modo&nbsp;de&nbsp;reproducción.</span></dd>
+</dl>
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>CARPETA_DATOS</strong> = './src/app/models/../data'</td></tr></table>
+</body></html>

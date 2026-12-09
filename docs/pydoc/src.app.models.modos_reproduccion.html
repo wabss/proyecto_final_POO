@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module src.app.models.modos_reproduccion</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="src.html" class="white">src</a>.<a href="src.app.html" class="white">app</a>.<a href="src.app.models.html" class="white">models</a>.modos_reproduccion</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="../../src/app/models/modos_reproduccion.py">./src/app/models/modos_reproduccion.py</a></td></tr></table>
+    <p><span class="code">Modos&nbsp;de&nbsp;reproducción&nbsp;(patrón&nbsp;Strategy).</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="random.html">random</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="abc.html#ABC">abc.ABC</a>(<a href="builtins.html#object">builtins.object</a>)
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="src.app.models.modos_reproduccion.html#ModoReproduccion">ModoReproduccion</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="src.app.models.modos_reproduccion.html#ModoAleatorio">ModoAleatorio</a>
+</dt><dt class="heading-text"><a href="src.app.models.modos_reproduccion.html#ModoNormal">ModoNormal</a>
+</dt></dl>
+</dd>
+</dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="ModoAleatorio">class <strong>ModoAleatorio</strong></a>(<a href="src.app.models.modos_reproduccion.html#ModoReproduccion">ModoReproduccion</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#ModoAleatorio">ModoAleatorio</a>(nombre)<br>
+&nbsp;<br>
+Escoge&nbsp;al&nbsp;azar&nbsp;una&nbsp;canción&nbsp;distinta&nbsp;a&nbsp;la&nbsp;actual.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="src.app.models.modos_reproduccion.html#ModoAleatorio">ModoAleatorio</a></dd>
+<dd><a href="src.app.models.modos_reproduccion.html#ModoReproduccion">ModoReproduccion</a></dd>
+<dd><a href="abc.html#ABC">abc.ABC</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="ModoAleatorio-siguiente_indice"><strong>siguiente_indice</strong></a>(self, indice_actual, total)</dt><dd><span class="code">Una&nbsp;posición&nbsp;al&nbsp;azar&nbsp;que&nbsp;no&nbsp;sea&nbsp;la&nbsp;actual.</span></dd></dl>
+
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>__abstractmethods__</strong> = frozenset()</dl>
+
+<hr>
+Methods inherited from <a href="src.app.models.modos_reproduccion.html#ModoReproduccion">ModoReproduccion</a>:<br>
+<dl><dt><a name="ModoAleatorio-__init__"><strong>__init__</strong></a>(self, nombre)</dt><dd><span class="code">Guarda&nbsp;el&nbsp;nombre&nbsp;del&nbsp;modo.</span></dd></dl>
+
+<hr>
+Readonly properties inherited from <a href="src.app.models.modos_reproduccion.html#ModoReproduccion">ModoReproduccion</a>:<br>
+<dl><dt><strong>nombre</strong></dt>
+<dd><span class="code">Nombre&nbsp;del&nbsp;modo,&nbsp;por&nbsp;ejemplo&nbsp;Normal.</span></dd>
+</dl>
+<hr>
+Data descriptors inherited from <a href="src.app.models.modos_reproduccion.html#ModoReproduccion">ModoReproduccion</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="ModoNormal">class <strong>ModoNormal</strong></a>(<a href="src.app.models.modos_reproduccion.html#ModoReproduccion">ModoReproduccion</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#ModoNormal">ModoNormal</a>(nombre)<br>
+&nbsp;<br>
+Las&nbsp;canciones&nbsp;suenan&nbsp;en&nbsp;orden.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="src.app.models.modos_reproduccion.html#ModoNormal">ModoNormal</a></dd>
+<dd><a href="src.app.models.modos_reproduccion.html#ModoReproduccion">ModoReproduccion</a></dd>
+<dd><a href="abc.html#ABC">abc.ABC</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="ModoNormal-siguiente_indice"><strong>siguiente_indice</strong></a>(self, indice_actual, total)</dt><dd><span class="code">La&nbsp;que&nbsp;sigue&nbsp;en&nbsp;la&nbsp;lista.&nbsp;Después&nbsp;de&nbsp;la&nbsp;última&nbsp;vuelve&nbsp;a&nbsp;la&nbsp;primera.</span></dd></dl>
+
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>__abstractmethods__</strong> = frozenset()</dl>
+
+<hr>
+Methods inherited from <a href="src.app.models.modos_reproduccion.html#ModoReproduccion">ModoReproduccion</a>:<br>
+<dl><dt><a name="ModoNormal-__init__"><strong>__init__</strong></a>(self, nombre)</dt><dd><span class="code">Guarda&nbsp;el&nbsp;nombre&nbsp;del&nbsp;modo.</span></dd></dl>
+
+<hr>
+Readonly properties inherited from <a href="src.app.models.modos_reproduccion.html#ModoReproduccion">ModoReproduccion</a>:<br>
+<dl><dt><strong>nombre</strong></dt>
+<dd><span class="code">Nombre&nbsp;del&nbsp;modo,&nbsp;por&nbsp;ejemplo&nbsp;Normal.</span></dd>
+</dl>
+<hr>
+Data descriptors inherited from <a href="src.app.models.modos_reproduccion.html#ModoReproduccion">ModoReproduccion</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="ModoReproduccion">class <strong>ModoReproduccion</strong></a>(<a href="abc.html#ABC">abc.ABC</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#ModoReproduccion">ModoReproduccion</a>(nombre)<br>
+&nbsp;<br>
+Clase&nbsp;abstracta&nbsp;para&nbsp;los&nbsp;modos&nbsp;de&nbsp;reproducción.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="src.app.models.modos_reproduccion.html#ModoReproduccion">ModoReproduccion</a></dd>
+<dd><a href="abc.html#ABC">abc.ABC</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="ModoReproduccion-__init__"><strong>__init__</strong></a>(self, nombre)</dt><dd><span class="code">Guarda&nbsp;el&nbsp;nombre&nbsp;del&nbsp;modo.</span></dd></dl>
+
+<dl><dt><a name="ModoReproduccion-siguiente_indice"><strong>siguiente_indice</strong></a>(self, indice_actual, total)</dt><dd><span class="code">Devuelve&nbsp;la&nbsp;posición&nbsp;de&nbsp;la&nbsp;canción&nbsp;que&nbsp;sigue.</span></dd></dl>
+
+<hr>
+Readonly properties defined here:<br>
+<dl><dt><strong>nombre</strong></dt>
+<dd><span class="code">Nombre&nbsp;del&nbsp;modo,&nbsp;por&nbsp;ejemplo&nbsp;Normal.</span></dd>
+</dl>
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>__abstractmethods__</strong> = frozenset({'siguiente_indice'})</dl>
+
+</td></tr></table></td></tr></table>
+</body></html>
