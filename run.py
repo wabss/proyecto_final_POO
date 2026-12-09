@@ -1,26 +1,16 @@
-from flask import Flask, render_template, session
-import os
-from src.app.controllers.user_controller import user_bp
-from src.app.controllers.product_controller import product_bp
+"""Punto de entrada de la aplicación. Se ejecuta con: python run.py"""
+from flask import Flask
 
-# Configurar las rutas de templates y static
-template_dir = os.path.join(
-    os.path.dirname(__file__), 'src', 'app', 'views', 'templates'
-)
-static_dir = os.path.join(os.path.dirname(__file__), 'src', 'app', 'static')
+from src.app.controllers.inicio_controller import inicio_bp
+from src.app.controllers.playlist_controller import playlist_bp
+from src.app.controllers.reproductor_controller import reproductor_bp
 
-app = Flask(__name__, template_folder=template_dir, static_folder=static_dir)
-app.secret_key = 'tu_clave_secreta_aqui_cambiar_en_produccion'
+app = Flask(__name__, template_folder="src/app/views/templates", static_folder="src/app/static")
+app.secret_key = "reproductor-poo-2026"
 
-# Registrar blueprints de los controladores
-app.register_blueprint(user_bp)
-app.register_blueprint(product_bp)
-
-@app.route("/")
-def index():
-    nombre = session.get('user_name', 'Invitado')
-    return render_template("index.html", nombre=nombre)
-
+app.register_blueprint(inicio_bp)
+app.register_blueprint(playlist_bp)
+app.register_blueprint(reproductor_bp)
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=True, port=8000)
