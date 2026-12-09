@@ -1,0 +1,17 @@
+[
+    {
+        "id": 1,
+        "nombre": "Para estudiar",
+        "canciones": [
+            1
+        ]
+    },
+    {
+        "id": 2,
+        "nombre": "Favoritas",
+        "canciones": [
+            2,
+            1
+        ]
+    }
+]

@@ -1,0 +1,14 @@
+[
+    {
+        "id": 1,
+        "titulo": "California",
+        "artista": "Los Vaguens",
+        "archivo": "california.mp3"
+    },
+    {
+        "id": 2,
+        "titulo": "Mortadelo",
+        "artista": "KASCA",
+        "archivo": "mortadelo.mp3"
+    }
+]
