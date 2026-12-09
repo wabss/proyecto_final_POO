@@ -1,1 +1,1 @@
-# Views package
+"""Vistas: las plantillas HTML."""

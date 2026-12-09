@@ -1,1 +1,1 @@
-# App initialization
+"""Aplicación del reproductor de música."""

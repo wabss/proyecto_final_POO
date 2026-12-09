@@ -1,1 +1,1 @@
-# Controllers package
+"""Controladores: las rutas de Flask."""
