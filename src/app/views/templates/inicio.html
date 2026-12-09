@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+<main>
+    <section class="reproductor">
+        {% if actual %}
+            <h2>{{ actual }}</h2>
+            <audio id="audio" controls data-cancion="{{ actual.id }}" src="{{ url_for('static', filename='audio/' + actual.archivo) }}"></audio>
+        {% else %}
+            <h2>Elige una canción</h2>
+        {% endif %}
+
+        <div class="fila controles">
+            <form id="form-siguiente" method="post" action="{{ url_for('reproductor.siguiente') }}">
+                <button class="boton">Siguiente</button>
+            </form>
+            <form method="post" action="{{ url_for('reproductor.cambiar_modo', nombre='normal') }}">
+                <button class="boton {% if modo == 'Normal' %}activo{% endif %}">Normal</button>
+            </form>
+            <form method="post" action="{{ url_for('reproductor.cambiar_modo', nombre='aleatorio') }}">
+                <button class="boton {% if modo == 'Aleatorio' %}activo{% endif %}">Aleatorio</button>
+            </form>
+        </div>
+    </section>
+
+    <h2 class="subtitulo">Canciones</h2>
+    {% for cancion in canciones %}
+    <div class="tarjeta">
+        <div class="fila">
+            <p>{{ cancion }}</p>
+            <form method="post" action="{{ url_for('reproductor.reproducir') }}">
+                <input type="hidden" name="id_cancion" value="{{ cancion.id }}">
+                <button class="boton">Reproducir</button>
+            </form>
+        </div>
+        {% if playlists %}
+        <form class="fila" method="post" action="{{ url_for('playlist.agregar') }}">
+            <input type="hidden" name="id_cancion" value="{{ cancion.id }}">
+            <select name="id_playlist">
+                {% for playlist in playlists %}
+                    <option value="{{ playlist.id }}">{{ playlist.nombre }}</option>
+                {% endfor %}
+            </select>
+            <button class="boton">Agregar a la playlist</button>
+        </form>
+        {% endif %}
+    </div>
+    {% endfor %}
+
+    <h2 class="subtitulo">Playlists</h2>
+    <form class="tarjeta fila" method="post" action="{{ url_for('playlist.crear') }}">
+        <input type="text" name="nombre" placeholder="Nombre de la nueva playlist" maxlength="30" required>
+        <button class="boton">Crear playlist</button>
+    </form>
+    {% for playlist in playlists %}
+    <div class="tarjeta">
+        <h3>{{ playlist.nombre }} ({{ playlist|length }} {% if playlist|length == 1 %}canción{% else %}canciones{% endif %})</h3>
+        {% for cancion in playlist.canciones() %}
+            <div class="fila linea">
+                <p>{{ cancion }}</p>
+                <form method="post" action="{{ url_for('reproductor.reproducir') }}">
+                    <input type="hidden" name="id_cancion" value="{{ cancion.id }}">
+                    <input type="hidden" name="id_playlist" value="{{ playlist.id }}">
+                    <button class="boton">Reproducir</button>
+                </form>
+            </div>
+        {% else %}
+            <p>Todavía no tiene canciones.</p>
+        {% endfor %}
+    </div>
+    {% endfor %}
+</main>
+{% endblock %}
