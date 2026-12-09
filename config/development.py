@@ -1,2 +1,0 @@
-# Development configuration
-DEBUG = True
