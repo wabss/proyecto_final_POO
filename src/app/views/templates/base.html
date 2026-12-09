@@ -3,9 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}{% endblock %}</title>
+    <title>{% block title %}{% endblock %} - Reproductor</title>
+    <link rel="icon" href="data:,">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
 </head>
 <body>
+    <header>
+        <h1>Reproductor</h1>
+    </header>
+
+    {% for categoria, mensaje in get_flashed_messages(with_categories=true) %}
+        <p class="aviso {{ categoria }}">{{ mensaje }}</p>
+    {% endfor %}
+
     {% block content %}{% endblock %}
+
+    <script src="{{ url_for('static', filename='js/reproductor.js') }}"></script>
 </body>
 </html>
